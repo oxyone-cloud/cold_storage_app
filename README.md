@@ -1,33 +1,27 @@
-<p align="center">
-  <img width="640" alt="OxyONE Security" src="https://github.com/user-attachments/assets/aa6c6baa-e6db-472a-a8bd-61dda0610a03" />
-</p>
-
-<p align="center">
-  <a href="https://orcid.org/0009-0000-1250-8205">
-    <img src="https://img.shields.io/badge/ORCID-0009--0000--1250--8205-A6CE39?style=flat&logo=orcid&logoColor=white" alt="ORCID"/>
-  </a>
-  <img src="https://img.shields.io/badge/Startup_Labellisée-Algérie-blue?style=flat&logo=rocket&logoColor=white" alt="Startup Labellisée"/>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white" alt="Google Cloud"/>
-  <img src="https://img.shields.io/badge/Fintech-Security-green?style=for-the-badge&logo=cashapp&logoColor=white" alt="Fintech Security"/>
-  <img src="https://img.shields.io/badge/Cybersecurity-Audit-red?style=for-the-badge&logo=shield&logoColor=white" alt="Cybersecurity"/>
-  <img src="https://img.shields.io/badge/Cloud-Protection-orange?style=for-the-badge&logo=cloud&logoColor=white" alt="Cloud Security"/>
-</p>
-
-# Oxyone-Security
-
-Module de sécurité, de contrôle d'accès et de conformité pour la plateforme **OxyONE**. Conçu pour garantir l'intégrité des flux de données, la gestion sécurisée des identités et la protection fintech/IoT.
+# 📑 Dossier de Validation Technique & Qualification
+## Plateformes IoT & Télémétrie Froid : Cold Service & Gestion de Stockage Cold
 
 ---
 
-## Déploiement GCP
-<<<<<<< HEAD
-Projet géré sur Google Cloud Shell ().
-=======
-Projet géré et administré via **Google Cloud Shell**.
+### 📝 Description Générale du Projet
+La suite logicielle développée par **SSCI Solution of Cold** intègre des architectures IoT Cloud et des outils de gestion de la chaîne du froid (*Cold Service* et *Gestion de Stockage Cold*). Ce document rassemble les résultats empiriques d'analyse de données (Google Analytics GA4), la rigueur d'ingénierie Cloud (Google Cloud Platform, Firebase) et le cadre de qualification technique destiné aux clients pilotes et partenaires industriels.
 
 ---
-*SSCI SOLUTION OF COLD © 2026 – v2026.1*
->>>>>>> e178826 (Revise README with new images and project details)
+
+### 🔍 Sources & Traçabilité des Données
+- **Rapport 1 :** Analytics `cold-service-othman` (Période : 11 août - 8 nov. 2026)
+- **Rapport 2 :** Analytics `gestion-de-stockage-cold` (Période : 11 août - 8 nov. 2026)
+- **Environnements de qualification :** `console.firebase.google.com`, `sites.google.com`, `shell.cloud.google.com`
+
+---
+
+### 🚀 Synthese de Validation Technique
+
+| Indicateur | Cold Service | Gestion de Stockage |
+| --- | --- | --- |
+| **Utilisateurs Actifs Pilotes** | 29 | 19 |
+| **Nouveaux Utilisateurs** | 28 | 18 |
+| **Temps Moyen d'Engagement (Web)** | 1 min 23 s | 26 s |
+| **Principales Villes Actives** | Bir El Djir, Oued Tlelat, Es Senia, Oran, Mascara | Bir El Djir, Es Senia, Mascara, Oran |
+| **Sources Prioritaires** | Direct / Firebase Referral | Direct / Cloud Shell Referral |
+
