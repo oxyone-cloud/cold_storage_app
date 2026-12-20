@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.cold_storage_app"
+    namespace = "com.ssci.coldstorage"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.cold_storage_app"
+        applicationId = "com.ssci.coldstorage"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

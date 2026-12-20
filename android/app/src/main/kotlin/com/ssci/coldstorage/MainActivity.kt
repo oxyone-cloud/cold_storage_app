@@ -1,4 +1,4 @@
-package com.example.cold_storage_app
+package com.ssci.coldstorage
 
 import io.flutter.embedding.android.FlutterActivity
 
