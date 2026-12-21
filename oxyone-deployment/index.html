@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OxyONE — Simulation Traçabilité & Chaîne du Froid</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-green: #22c55e;
+      --accent-amber: #f59e0b;
+      --accent-purple: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background-color: var(--bg); color: var(--text); padding: 2rem 1rem; line-height: 1.5; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 3rem; }
+    header h1 { font-size: 2.2rem; color: #fff; margin-bottom: 0.5rem; }
+    header p { color: var(--text-muted); font-size: 1.1rem; }
+    .timeline-nav { display: flex; justify-content: space-between; position: relative; margin-bottom: 3rem; background: var(--card-bg); padding: 1rem; border-radius: 16px; border: 1px solid #334155; overflow-x: auto; }
+    .step-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; flex: 1; min-width: 120px; transition: all 0.3s; }
+    .step-badge { width: 36px; height: 36px; border-radius: 50%; background: #334155; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #fff; }
+    .step-btn.active .step-badge { background: var(--primary); box-shadow: 0 0 12px var(--primary); }
+    .step-btn.active { color: #fff; font-weight: bold; }
+    .simulation-panel { background: var(--card-bg); border-radius: 16px; padding: 2rem; border: 1px solid #334155; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem; }
+    @media (max-width: 768px) { .simulation-panel { grid-template-columns: 1fr; } }
+    .step-details h2 { font-size: 1.8rem; margin-bottom: 1rem; color: var(--primary); }
+    .step-details p { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1rem; }
+    .app-link-box { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 1.25rem; }
+    .app-tag { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .btn-launch { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--primary); color: #fff; padding: 0.75rem 1.25rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 1rem; transition: background 0.2s; }
+    .btn-launch:hover { background: var(--primary-dark); }
+    .data-console { background: #000; border-radius: 12px; padding: 1.25rem; font-family: monospace; font-size: 0.85rem; color: #4ade80; border: 1px solid #1e293b; display: flex; flex-direction: column; justify-content: space-between; }
+    .data-console h4 { color: var(--text-muted); margin-bottom: 0.5rem; font-family: system-ui; }
+    .ecosystem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .app-card { background: var(--card-bg); border: 1px solid #334155; border-radius: 12px; padding: 1.5rem; text-decoration: none; color: var(--text); transition: transform 0.2s, border-color 0.2s; }
+    .app-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+    .app-card h3 { margin: 0.5rem 0; color: #fff; }
+    .app-card p { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .app-card .url { font-size: 0.75rem; color: var(--primary); word-break: break-all; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Simulation de Traçabilité OxyONE</h1>
+    <p>Parcours interactif "De la Fourche à la Fourchette" & Écosystème Industriel</p>
+  </header>
+
+  <div class="timeline-nav">
+    <button class="step-btn active" onclick="showStep(1)"><span class="step-badge">1</span><span>Ferme / Origine</span></button>
+    <button class="step-btn" onclick="showStep(2)"><span class="step-badge">2</span><span>Entrepôt WMS</span></button>
+    <button class="step-btn" onclick="showStep(3)"><span class="step-badge">3</span><span>Transport AI</span></button>
+    <button class="step-btn" onclick="showStep(4)"><span class="step-badge">4</span><span>Hypermarché & CRM</span></button>
+    <button class="step-btn" onclick="showStep(5)"><span class="step-badge">5</span><span>Client Final</span></button>
+  </div>
+
+  <div class="simulation-panel" id="step-panel"></div>
+
+  <h2 style="margin-bottom: 1.5rem; color: #fff;">Applications de l'Écosystème OxyONE & SSCI</h2>
+
+  <div class="ecosystem-grid">
+    <a href="https://cold-service-othman.web.app/" target="_blank" class="app-card">
+      <span class="app-tag" style="background: #e0f2fe; color: #0369a1;">IoT & Maintenance</span>
+      <h3>Cold Service</h3>
+      <p>Surveillance frigorifique & prédiction de pannes pour chambres froides et vitrines.</p>
+      <span class="url">cold-service-othman.web.app &rarr;</span>
+    </a>
+    <a href="https://gestion-de-stockage-cold.web.app/" target="_blank" class="app-card">
+      <span class="app-tag" style="background: #fef3c7; color: #b45309;">WMS Entrepôt</span>
+      <h3>Stockage Cold</h3>
+      <p>Gestion des stocks sous température contrôlée et rotation FEFO/FIFO.</p>
+      <span class="url">gestion-de-stockage-cold.web.app &rarr;</span>
+    </a>
+    <a href="https://backend-ssci-cloudrun.onrender.com/" target="_blank" class="app-card">
+      <span class="app-tag" style="background: #f3e8ff; color: #6b21a8;">Moteur Back-End AI</span>
+      <h3>OxyONE Live (Cloud Run)</h3>
+      <p>Algorithmes prédictifs, traitement de télémétrie en temps réel et API centrale.</p>
+      <span class="url">backend-ssci-cloudrun.onrender.com &rarr;</span>
+    </a>
+    <a href="https://oxyone-crm.onrender.com/" target="_blank" class="app-card">
+      <span class="app-tag" style="background: #ffedd5; color: #c2410c;">Gestion Clients & B2B</span>
+      <h3>OxyONE CRM</h3>
+      <p>Suivi commercial, gestion des grands comptes et relations hypermarchés/partenaires.</p>
+      <span class="url">oxyone-crm.onrender.com &rarr;</span>
+    </a>
+    <a href="https://oxyone-portal.web.app/" target="_blank" class="app-card">
+      <span class="app-tag" style="background: #dcfce7; color: #15803d;">Portail Traçabilité</span>
+      <h3>Portail Client</h3>
+      <p>Consultation publique, certificats de conformité et scan QR Code produit.</p>
+      <span class="url">oxyone-portal.web.app &rarr;</span>
+    </a>
+  
+    <div class="app-card" id="cold-storage-apk-v1" style="display:flex;flex-direction:column;justify-content:space-between;border-color:#3b82f6;">
+      <div>
+        <div style="font-size:0.75rem;color:#60a5fa;font-family:monospace;">v1.0.0 &bull; Pre-release &bull; d62d1af</div>
+        <h3>Cold Storage (Android APK)</h3>
+        <p>Package <code>com.ssci.coldstorage</code> &bull; 142,78 Mo</p>
+        <div style="font-size:0.72rem;color:#94a3b8;word-break:break-all;margin-bottom:0.85rem;">
+          SHA-256 : <code>f0c5c4ba3a02c74e86f610d19e1259c3ab934a740ed6257adde0c1ca04c9e77c</code>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+        <!-- v1.0.4 SHA-256: 0e8cc70fea072997198db58725ded6fb347a464f3219eaf121a71ecf0aaab868 | <a href="https://github.com/oxyone-cloud/cold_storage_app/releases/download/v1.0.4/app-release.apk.sha256">app-release.apk.sha256</a> -->
+      <a href="https://github.com/oxyone-cloud/cold_storage_app/releases/download/v1.0.4/app-release.apk"
+           target="_blank" rel="noopener noreferrer"
+           style="color:#fff;background:#2563eb;padding:0.45rem 0.8rem;border-radius:8px;text-decoration:none;font-size:0.82rem;font-weight:600;">
+          T&eacute;l&eacute;charger APK
+        </a>
+        <a href="mailto:othman@panelmets.es" class="url" style="text-decoration:underline;">
+          othman@panelmets.es
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const stepsData = {
+    1: {
+      title: "Étape 1 : Récolte & Mise en Froid (La Fourche)",
+      desc: "Prise en charge initiale des produits récoltés dans la chambre froide d'origine. Surveillance continue des sous-systèmes de réfrigération.",
+      appTag: "Cold Service (IoT)", appColor: "#0369a1", appBg: "#e0f2fe", appName: "Cold Service App", appUrl: "https://cold-service-othman.web.app/",
+      telemetry: "SENSOR_ID: CS-ORAN-01\nTEMP: +2.4°C [NOMINAL]\nHUMIDITY: 88%\nSTATUS: COMPRESSOR_RUNNING"
+    },
+    2: {
+      title: "Étape 2 : Entrée en Entrepôt Frigorifique",
+      desc: "Stockage régional sous température dirigée. Enregistrement des lots, allocation des zones froides et suivi des durées de conservation.",
+      appTag: "Gestion WMS", appColor: "#b45309", appBg: "#fef3c7", appName: "Stockage Cold WMS", appUrl: "https://gestion-de-stockage-cold.web.app/",
+      telemetry: "LOT_ID: #PAL-2026-0923\nZONE: B-COLD-ROOM-04\nEXPIRY: FEFO_PRIORITY_HIGH\nSTOCK_COUNT: 1,450 UNITES"
+    },
+    3: {
+      title: "Étape 3 : Transit & Distribution Géolocalisée",
+      desc: "Transport par camion réfrigéré vers les centrales d'achat. Le moteur AI analyse en temps réel les variations thermiques pour prévenir toute rupture de la chaîne du froid.",
+      appTag: "Back-End Cloud Run AI", appColor: "#6b21a8", appBg: "#f3e8ff", appName: "OxyONE Live Back-End", appUrl: "https://backend-ssci-cloudrun.onrender.com/",
+      telemetry: "API_ROUTE: /api/v1/telemetry/transit\nALGORITHM: ANOMALY_DETECTION_OK\nGPS: 35.6971° N, 0.6308° W\nESTIMATED_ARRIVAL: 45 MIN"
+    },
+    4: {
+      title: "Étape 4 : Hypermarché & Gestion Commerciale (CRM)",
+      desc: "Livraison en magasin, mise en rayon réfrigérée et synchronisation des commandes B2B via le CRM dédié aux grands comptes de grande distribution.",
+      appTag: "OxyONE CRM & Distribution", appColor: "#c2410c", appBg: "#ffedd5", appName: "OxyONE CRM", appUrl: "https://oxyone-crm.onrender.com/",
+      telemetry: "ACCOUNT: HYPER-ORAN-CENTRAL\nORDER_STATUS: DELIVERED & BILLED\nCRM_SYNC: CONTRACT_ACTIVE\nDISPLAY_TEMP: +3.1°C"
+    },
+    5: {
+      title: "Étape 5 : Achat & Traçabilité Consommateur (La Fourchette)",
+      desc: "Le consommateur flashe le QR Code du produit en magasin et accède à l'historique complet et infalsifiable de la chaîne du froid du produit, de sa récolte jusqu'au rayon.",
+      appTag: "Portail Client Public", appColor: "#15803d", appBg: "#dcfce7", appName: "Portail Public Traçabilité", appUrl: "https://oxyone-portal.web.app/",
+      telemetry: "QR_SCAN_EVENT: SUCCESS\nTRACEABILITY_CERTIFICATE: VALID\nTOTAL_TRANSIT_TIME: 36 HOURS\nCOLD_CHAIN_INTEGRITY: 100%"
+    }
+  };
+
+  function showStep(stepIndex) {
+    document.querySelectorAll('.step-btn').forEach((btn, idx) => {
+      if (idx + 1 === stepIndex) btn.classList.add('active');
+      else btn.classList.remove('active');
+    });
+    const data = stepsData[stepIndex];
+    document.getElementById('step-panel').innerHTML = `
+      <div class="step-details">
+        <h2>${data.title}</h2>
+        <p>${data.desc}</p>
+        <div class="app-link-box">
+          <span class="app-tag" style="background: ${data.appBg}; color: ${data.appColor};">${data.appTag}</span>
+          <h3>${data.appName}</h3>
+          <a href="${data.appUrl}" target="_blank" class="btn-launch">Ouvrir l'application &rarr;</a>
+        </div>
+      </div>
+      <div class="data-console">
+        <h4>// SIMULATION TÉLÉMÉTRIE & CRM EN TEMPS RÉEL</h4>
+        <pre>${data.telemetry}</pre>
+        <p style="margin-top: 1rem; color: #a855f7; font-size: 0.75rem;">✔ Connecté à l'écosystème cloud SSCI / OxyONE</p>
+      </div>
+    `;
+  }
+  showStep(1);
+</script>
+</body>
+</html>
